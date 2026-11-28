@@ -1,0 +1,32 @@
+# Secrets & Environment Files (NEVER commit)
+.env
+.env.*
+!.env.example
+app/.env
+app/.env.*
+!app/.env.example
+
+# Solana Keypairs & Build Artifacts
+**/*-keypair.json
+program/target/
+*.so
+
+# Node & Frontend Builds
+node_modules/
+app/node_modules/
+app/dist/
+program/node_modules/
+
+# Marketing Intermediate Render Files (keep final MP4s & PNGs)
+marketing/.chrome-*/
+marketing/*.html
+marketing/*.wav
+marketing/previews/
+marketing/teaser_previews/
+marketing/teaser_square_previews/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

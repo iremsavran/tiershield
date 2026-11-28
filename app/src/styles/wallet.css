@@ -1,0 +1,108 @@
+/* ======================================================== */
+/* TierShield Sharp Editorial Overrides for Wallet Adapter  */
+/* 2px corners, 1px hairline borders, dark/light aware      */
+/* ======================================================== */
+
+.wallet-adapter-modal-overlay {
+  background: var(--modal-backdrop) !important;
+  backdrop-filter: blur(4px);
+}
+
+.wallet-adapter-modal-wrapper {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--shadow-lg) !important;
+  font-family: var(--font-family-sans) !important;
+  padding-bottom: 12px;
+}
+
+.wallet-adapter-modal-title {
+  color: var(--text-primary) !important;
+  font-family: var(--font-family-sans) !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+  padding: 28px 32px 20px 32px !important;
+}
+
+.wallet-adapter-modal-button-close {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+  transition: var(--transition-fast) !important;
+}
+
+.wallet-adapter-modal-button-close svg {
+  fill: var(--text-secondary) !important;
+}
+
+.wallet-adapter-modal-button-close:hover {
+  background: var(--accent-copper-soft) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.wallet-adapter-modal-button-close:hover svg {
+  fill: var(--accent-copper) !important;
+}
+
+.wallet-adapter-modal-list {
+  margin: 0 16px 8px !important;
+}
+
+.wallet-adapter-modal-list li {
+  margin-bottom: 6px;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+  font-family: var(--font-family-sans) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  height: 46px !important;
+  transition: var(--transition-fast) !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover {
+  background: var(--accent-copper-soft) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button span {
+  color: var(--accent-gold) !important;
+  font-size: 10px !important;
+  font-family: var(--font-family-mono) !important;
+  text-transform: uppercase !important;
+  font-weight: 700 !important;
+}
+
+.wallet-adapter-modal-list-more {
+  color: var(--text-secondary) !important;
+  font-family: var(--font-family-sans) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.wallet-adapter-modal-list-more svg {
+  fill: var(--text-secondary) !important;
+}
+
+.wallet-adapter-modal-middle {
+  color: var(--text-secondary) !important;
+}
+
+.wallet-adapter-modal-middle-button,
+.wallet-adapter-button-trigger {
+  background: var(--accent-copper) !important;
+  color: var(--text-on-copper) !important;
+  border-radius: 2px !important;
+  font-family: var(--font-family-sans) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}

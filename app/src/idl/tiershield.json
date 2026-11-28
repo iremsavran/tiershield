@@ -1,0 +1,165 @@
+{
+  "address": "EFo9Bof7RJ4ekdcBFFHLiPL2v3BT4z2s4TAQbXreHmGs",
+  "metadata": {
+    "name": "tiershield",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Solana SPL stablecoin milestone escrow program"
+  },
+  "instructions": [
+    {
+      "name": "initialize_escrow",
+      "discriminator": [243, 160, 77, 153, 11, 92, 48, 209],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "freelancer" },
+        { "name": "mint" },
+        { "name": "client_token_account", "writable": true },
+        { "name": "escrow", "writable": true },
+        { "name": "vault_token_account", "writable": true },
+        { "name": "token_program", "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" },
+        { "name": "associated_token_program", "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL" },
+        { "name": "system_program", "address": "11111111111111111111111111111111" }
+      ],
+      "args": [
+        { "name": "escrow_id", "type": "u64" },
+        { "name": "total_amount", "type": "u64" },
+        { "name": "milestones", "type": { "vec": { "defined": { "name": "MilestoneInput" } } } }
+      ]
+    },
+    {
+      "name": "submit_milestone",
+      "discriminator": [35, 96, 220, 215, 102, 83, 139, 52],
+      "accounts": [
+        { "name": "freelancer", "signer": true },
+        { "name": "escrow", "writable": true }
+      ],
+      "args": [
+        { "name": "milestone_index", "type": "u8" },
+        { "name": "deliverable_uri", "type": "string" }
+      ]
+    },
+    {
+      "name": "request_revision",
+      "discriminator": [205, 195, 75, 171, 242, 149, 90, 14],
+      "accounts": [
+        { "name": "client", "signer": true },
+        { "name": "escrow", "writable": true }
+      ],
+      "args": [
+        { "name": "milestone_index", "type": "u8" }
+      ]
+    },
+    {
+      "name": "release_milestone",
+      "discriminator": [56, 2, 199, 164, 184, 108, 167, 222],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "freelancer" },
+        { "name": "mint" },
+        { "name": "escrow", "writable": true },
+        { "name": "vault_token_account", "writable": true },
+        { "name": "freelancer_token_account", "writable": true },
+        { "name": "token_program", "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" },
+        { "name": "associated_token_program", "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL" },
+        { "name": "system_program", "address": "11111111111111111111111111111111" }
+      ],
+      "args": [
+        { "name": "milestone_index", "type": "u8" }
+      ]
+    },
+    {
+      "name": "cancel_escrow",
+      "discriminator": [156, 203, 54, 179, 38, 72, 33, 21],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "mint" },
+        { "name": "escrow", "writable": true },
+        { "name": "vault_token_account", "writable": true },
+        { "name": "client_token_account", "writable": true },
+        { "name": "token_program", "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" },
+        { "name": "associated_token_program", "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL" },
+        { "name": "system_program", "address": "11111111111111111111111111111111" }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Escrow",
+      "discriminator": [31, 213, 123, 187, 186, 22, 218, 155]
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "Unauthorized", "msg": "Unauthorized: Only the designated counterparty can perform this action." },
+    { "code": 6001, "name": "AmountMismatch", "msg": "Amount mismatch: Sum of milestone amounts must equal total escrow amount." },
+    { "code": 6002, "name": "InvalidMilestoneStatus", "msg": "Invalid milestone status: Milestone is not in the required state." },
+    { "code": 6003, "name": "MilestoneAlreadyApproved", "msg": "Milestone already approved: Funds for this milestone were already released." },
+    { "code": 6004, "name": "InvalidMilestoneIndex", "msg": "Invalid milestone index: Requested index is out of bounds." },
+    { "code": 6005, "name": "MathOverflow", "msg": "Math overflow: Arithmetic overflow or underflow occurred." },
+    { "code": 6006, "name": "EscrowNotActive", "msg": "Escrow not active: Contract is already completed or cancelled." },
+    { "code": 6007, "name": "InvalidMilestoneCount", "msg": "Invalid milestone count: Escrows must contain between 1 and 5 milestones." },
+    { "code": 6008, "name": "InvalidMilestoneTitle", "msg": "Invalid milestone title: Title cannot be empty or exceed 50 bytes." },
+    { "code": 6009, "name": "InvalidMilestoneAmount", "msg": "Invalid amount: Milestone and total amounts must be strictly greater than zero." },
+    { "code": 6010, "name": "InsufficientVaultBalance", "msg": "Insufficient vault balance: SPL token vault cannot cover the payout amount." },
+    { "code": 6011, "name": "InvalidDeliverableUri", "msg": "Invalid deliverable URI: Deliverable note or link cannot exceed 128 bytes." },
+    { "code": 6012, "name": "CannotCancelAfterRelease", "msg": "Cannot cancel escrow: One or more milestones have already been released." },
+    { "code": 6013, "name": "InvalidMint", "msg": "Invalid mint: Token account mint does not match the escrow stablecoin mint." }
+  ],
+  "types": [
+    {
+      "name": "EscrowStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [{ "name": "Active" }, { "name": "Completed" }, { "name": "Cancelled" }]
+      }
+    },
+    {
+      "name": "MilestoneStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [{ "name": "Pending" }, { "name": "Submitted" }, { "name": "Approved" }]
+      }
+    },
+    {
+      "name": "MilestoneInput",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "title", "type": "string" },
+          { "name": "amount", "type": "u64" }
+        ]
+      }
+    },
+    {
+      "name": "Milestone",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "title", "type": "string" },
+          { "name": "amount", "type": "u64" },
+          { "name": "status", "type": { "defined": { "name": "MilestoneStatus" } } },
+          { "name": "deliverable_uri", "type": "string" }
+        ]
+      }
+    },
+    {
+      "name": "Escrow",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "escrow_id", "type": "u64" },
+          { "name": "client", "type": "pubkey" },
+          { "name": "freelancer", "type": "pubkey" },
+          { "name": "mint", "type": "pubkey" },
+          { "name": "total_amount", "type": "u64" },
+          { "name": "released_amount", "type": "u64" },
+          { "name": "milestone_count", "type": "u8" },
+          { "name": "status", "type": { "defined": { "name": "EscrowStatus" } } },
+          { "name": "bump", "type": "u8" },
+          { "name": "milestones", "type": { "vec": { "defined": { "name": "Milestone" } } } }
+        ]
+      }
+    }
+  ]
+}
