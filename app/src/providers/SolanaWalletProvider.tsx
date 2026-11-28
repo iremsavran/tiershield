@@ -29,9 +29,13 @@ export const SolanaWalletProvider: React.FC<SolanaWalletProviderProps> = ({ chil
     return Boolean(authService.getCurrentUser());
   }, []);
 
+  const handleWalletError = useCallback((error: Error) => {
+    console.warn('[TierShield Wallet]', error?.message || error);
+  }, []);
+
   return (
     <ConnectionProvider endpoint={endpoint}>
-      <WalletProvider wallets={wallets} autoConnect={shouldAutoConnect}>
+      <WalletProvider wallets={wallets} autoConnect={shouldAutoConnect} onError={handleWalletError}>
         <WalletModalProvider>{children}</WalletModalProvider>
       </WalletProvider>
     </ConnectionProvider>

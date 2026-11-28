@@ -28,7 +28,7 @@ export const WalletControl: React.FC<WalletControlProps> = ({
   onAddressCopied,
   onDisconnected,
 }) => {
-  const { publicKey, connected, connecting, wallets, disconnect, wallet } = useWallet();
+  const { publicKey, connected, connecting, wallets, disconnect, wallet, connect, select } = useWallet();
   const { setVisible } = useWalletModal();
   const { t } = useLanguage();
 
@@ -75,12 +75,33 @@ export const WalletControl: React.FC<WalletControlProps> = ({
     };
   }, []);
 
-  const handleConnectClick = () => {
+  const handleConnectClick = async () => {
     if (!isPhantomInstalled) {
       setInstallPromptOpen(prev => !prev);
       return;
     }
     setInstallPromptOpen(false);
+
+    // Fix: If a wallet (e.g. Phantom) is already selected in localStorage/adapter state
+    // (for example after unlocking Phantom or signing in from Landing Page),
+    // WalletModal's select(sameName) is a silent no-op — call connect() directly.
+    if (wallet && !connected) {
+      try {
+        await connect();
+        return;
+      } catch {
+        // If direct connect fails or user cancelled, allow picking via modal
+      }
+    }
+
+    const phantomAdapter = wallets.find(
+      w => w.adapter.name.toLowerCase().includes('phantom') && w.readyState === WalletReadyState.Installed
+    );
+    if (phantomAdapter && (!wallet || wallet.adapter.name !== phantomAdapter.adapter.name)) {
+      select(phantomAdapter.adapter.name);
+      return;
+    }
+
     setVisible(true);
   };
 
